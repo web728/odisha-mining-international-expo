@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
@@ -67,44 +68,16 @@ export function HomeHero() {
       aria-labelledby="home-hero-heading"
       className="relative isolate flex min-h-[100dvh] flex-col justify-center overflow-hidden bg-[#030303] text-white lg:min-h-[650px]"
     >
-      {/* Decorative technical grid */}
-      <div
+      {/* Background image (no overlay) — file: public/hero/hero.jpeg */}
+      <Image
+        src="/hero/banner-hero.jpeg"
+        alt=""
         aria-hidden="true"
-        className="absolute inset-0 bg-[linear-gradient(to_right,#4f4f4f2e_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f2e_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] opacity-20"
+        fill
+        priority
+        sizes="100vw"
+        className="-z-10 object-cover object-right"
       />
-
-      {/* Decorative gold glow */}
-      <motion.div
-        aria-hidden="true"
-        animate={{
-          x: [0, -30, 0],
-          y: [0, 20, 0],
-          scale: [1, 1.05, 1],
-        }}
-        transition={{
-          duration: 10,
-          repeat: Infinity,
-          ease: "easeInOut",
-        }}
-        className="pointer-events-none absolute -right-20 top-[10%] h-[450px] w-[450px] rounded-full bg-[#F9B900]/[0.05] blur-[120px]"
-      />
-
-      {/* Decorative ambient light */}
-      <motion.div
-        aria-hidden="true"
-        animate={{
-          opacity: [0.2, 0.8, 0.2],
-          scale: [1, 2, 1],
-        }}
-        transition={{
-          duration: 4,
-          repeat: Infinity,
-          ease: "easeInOut",
-        }}
-        className="pointer-events-none absolute left-[40%] top-[20%] size-[2px] rounded-full bg-[#F9B900] shadow-[0_0_12px_#F9B900]"
-      />
-
-      <HeroGraphic />
 
       <Container className="relative z-10 w-full py-16 lg:py-0">
         <motion.div
@@ -145,13 +118,13 @@ export function HomeHero() {
           >
             <span className="block overflow-hidden pb-1">
               <motion.span variants={textRevealVariants} className="block">
-                Odisha mining &amp;
+                Odisha Mining &amp;
               </motion.span>
             </span>
 
             <span className="block overflow-hidden pb-1">
               <motion.span variants={textRevealVariants} className="block">
-                infrastructure
+                Infrastructure
               </motion.span>
             </span>
 
@@ -160,7 +133,7 @@ export function HomeHero() {
                 variants={textRevealVariants}
                 className="block bg-gradient-to-r from-[#FFD65A] via-[#F9B900] to-[#C98E00] bg-clip-text text-transparent"
               >
-                international expo 2027
+                International Expo 2027
               </motion.span>
             </span>
           </h1>
@@ -293,154 +266,6 @@ export function HomeHero() {
           </motion.div>
         </motion.div>
       </Container>
-
-      {/* Decorative bottom line */}
-      <motion.div
-        aria-hidden="true"
-        initial={{ scaleX: 0 }}
-        animate={{ scaleX: 1 }}
-        transition={{
-          duration: 1.5,
-          delay: 0.5,
-          ease: PREMIUM_EASE,
-        }}
-        className="absolute inset-x-0 bottom-0 h-[2px] origin-left bg-gradient-to-r from-transparent via-[#F9B900] to-transparent opacity-60"
-      />
     </section>
-  );
-}
-
-/* =========================================
-   MINING SVG GRAPHIC
-========================================= */
-
-function HeroGraphic() {
-  return (
-    <motion.div
-      aria-hidden
-      initial={{ opacity: 0, x: 80, scale: 0.95 }}
-      animate={{ opacity: 1, x: 0, scale: 1 }}
-      transition={{
-        duration: 1.2,
-        delay: 0.2,
-        ease: PREMIUM_EASE,
-      }}
-      className="pointer-events-none absolute right-0 top-0 hidden h-full w-[42%] lg:block"
-    >
-      <motion.svg
-        viewBox="0 0 650 620"
-        preserveAspectRatio="xMaxYMid slice"
-        className="h-full w-full"
-        animate={{ y: [0, -8, 0] }}
-        transition={{
-          duration: 8,
-          repeat: Infinity,
-          ease: "easeInOut",
-        }}
-      >
-        <defs>
-          <linearGradient id="miningGold" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#FFD21A" />
-            <stop offset="48%" stopColor="#F4B600" />
-            <stop offset="100%" stopColor="#B97900" />
-          </linearGradient>
-
-          <linearGradient id="miningEarth" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#9B6B00" />
-            <stop offset="100%" stopColor="#493100" />
-          </linearGradient>
-
-          <linearGradient id="miningFade" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#0B0B0B" stopOpacity="0" />
-            <stop offset="70%" stopColor="#0B0B0B" stopOpacity="0.08" />
-            <stop offset="100%" stopColor="#0B0B0B" stopOpacity="0.75" />
-          </linearGradient>
-
-          <pattern
-            id="miningGrid"
-            width="30"
-            height="30"
-            patternUnits="userSpaceOnUse"
-          >
-            <path
-              d="M 30 0 L 0 0 0 30"
-              fill="none"
-              stroke="#FFFFFF"
-              strokeWidth="0.6"
-              opacity="0.08"
-            />
-          </pattern>
-        </defs>
-
-        <polygon points="220,0 650,0 650,155 430,275" fill="url(#miningGold)" />
-
-        <polygon
-          points="430,275 650,155 650,315 455,425"
-          fill="url(#miningEarth)"
-        />
-
-        <polygon points="220,0 430,275 390,298 165,0" fill="#E5A900" />
-
-        <polygon
-          points="220,0 430,275 414,284 195,0"
-          fill="#030303"
-          opacity="0.88"
-        />
-
-        <polygon points="455,425 650,315 650,620 540,620" fill="#111111" />
-
-        <path
-          d="M455 425 L650 315"
-          fill="none"
-          stroke="#F5B900"
-          strokeWidth="2"
-          strokeOpacity="0.65"
-        />
-
-        <path
-          d="M500 475 L650 390"
-          fill="none"
-          stroke="#C58B00"
-          strokeWidth="1"
-          strokeOpacity="0.42"
-        />
-
-        <path
-          d="M540 525 L650 465"
-          fill="none"
-          stroke="#C58B00"
-          strokeWidth="1"
-          strokeOpacity="0.3"
-        />
-
-        <path
-          d="M430 275 L650 155"
-          fill="none"
-          stroke="#FFD21A"
-          strokeWidth="1.5"
-          strokeOpacity="0.72"
-        />
-
-        <path
-          d="M470 0 L650 115"
-          fill="none"
-          stroke="#FFFFFF"
-          strokeWidth="1"
-          strokeOpacity="0.16"
-        />
-
-        <path
-          d="M530 0 L650 75"
-          fill="none"
-          stroke="#0B0B0B"
-          strokeWidth="1.5"
-          strokeOpacity="0.2"
-        />
-
-        <rect x="400" y="0" width="250" height="620" fill="url(#miningGrid)" />
-
-        <rect width="650" height="620" fill="url(#miningFade)" />
-      </motion.svg>
-    </motion.div>
   );
 }
