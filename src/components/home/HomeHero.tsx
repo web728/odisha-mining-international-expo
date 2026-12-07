@@ -212,12 +212,12 @@ export function HomeHero() {
             className="mt-6 flex flex-wrap gap-2.5"
           >
             <Link
-              href="/exhibitor-registration"
+              href="/visitor-registration"
               aria-label="Book your stand for Odisha Mining Expo 2027"
               className="group relative inline-flex min-h-11 items-center justify-center gap-2.5 overflow-hidden bg-[#F9B900] px-6 text-[9.5px] font-semibold normal-case tracking-[0.02em] text-[#050505]! transition-all duration-300 hover:bg-[#FFD65A]"
             >
               <span className="relative z-10 flex items-center gap-2.5">
-                Book your stand
+                Book your visit
                 <ArrowRight
                   aria-hidden="true"
                   className="size-3.5 transition-transform duration-300 group-hover:translate-x-1"
@@ -268,4 +268,4 @@ export function HomeHero() {
       </Container>
     </section>
   );
-}
+} 

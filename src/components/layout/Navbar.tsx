@@ -184,10 +184,10 @@ export function Navbar() {
             />
 
             <Link
-              href="/exhibitor-registration"
+              href="/visitor-registration"
               className="group ml-1 inline-flex h-11 items-center justify-center gap-2 border border-brand bg-brand px-5 text-[10px] font-black uppercase tracking-[.09em] text-brand-black transition-colors duration-300 hover:bg-brand-light"
             >
-              <span>Book Your Stand</span>
+              <span>Book Your Visit</span>
 
               <ArrowUpRight className="size-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </Link>
@@ -283,11 +283,11 @@ export function Navbar() {
 
               <div className="mt-7 border-t border-white/10 pt-6">
                 <Link
-                  href="/exhibitor-registration"
+                  href="/visitor-registration"
                   className="group flex min-h-12 w-full items-center justify-between bg-brand px-5 text-[11px] font-black uppercase tracking-[.09em] text-brand-black"
                 >
                   <span>
-                    Book Your Stand
+                    Visit
                   </span>
 
                   <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

@@ -34,3 +34,5 @@ coverage/
 # Editor files
 .vscode/
 .idea/
+# Raw video files
+/public/video/
