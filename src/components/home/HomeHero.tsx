@@ -70,7 +70,7 @@ export function HomeHero() {
     >
       {/* Background image (no overlay) — file: public/hero/hero.jpeg */}
       <Image
-        src="/hero/banner-hero.jpeg"
+        src="/hero/home-banner-hero.jpeg"
         alt=""
         aria-hidden="true"
         fill
