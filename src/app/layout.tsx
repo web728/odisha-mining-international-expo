@@ -1,4 +1,3 @@
-
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import type { ReactNode } from "react";
@@ -379,6 +378,25 @@ export default function RootLayout({
             window.gtag = gtag;
             gtag('js', new Date());
             gtag('config', 'G-WMD824NX80');
+          `}
+        </Script>
+
+        {/* OpenAI (ChatGPT Ads) Pixel */}
+        <Script
+          id="openai-pixel"
+          strategy="afterInteractive"
+        >
+          {`
+            !function(w,d,s,u){
+              if(w.oaiq)return;
+              var q=function(){q.q.push(arguments)};
+              q.q=[];w.oaiq=q;
+              var j=d.createElement(s);j.async=1;j.src=u;
+              var f=d.getElementsByTagName(s)[0];
+              f.parentNode.insertBefore(j,f);
+            }(window,document,"script",
+              "https://bzrcdn.openai.com/sdk/oaiq.min.js");
+            oaiq("init",{pixelId:"UmpT993omH3yHeSwFtN6MX"});
           `}
         </Script>
 

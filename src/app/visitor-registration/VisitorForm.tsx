@@ -63,6 +63,7 @@ export function VisitorForm() {
         throw new Error(result.message || "Unable to submit registration.");
       }
       if (result.recorded === true && result.submissionId && !result.duplicate) {
+        // Google Analytics 4
         try {
           const eventKey = `ome_ga4_visitor_success_${result.submissionId}`;
           const analytics = window as Window & { gtag?: (...args: unknown[]) => void };
@@ -71,6 +72,21 @@ export function VisitorForm() {
             sessionStorage.setItem(eventKey, "1");
           }
         } catch { /* analytics must not affect registration */ }
+
+        // OpenAI (ChatGPT Ads) conversion
+        try {
+          const eventKey = `ome_oai_visitor_success_${result.submissionId}`;
+          const ads = window as Window & { oaiq?: (...args: unknown[]) => void };
+          if (!sessionStorage.getItem(eventKey) && typeof ads.oaiq === "function") {
+            ads.oaiq(
+              "measure",
+              "registration_completed",
+              { type: "customer_action" },
+              { event_id: result.submissionId },
+            );
+            sessionStorage.setItem(eventKey, "1");
+          }
+        } catch { /* ad tracking must not affect registration */ }
       }
       if (result.recorded === true) draft.markConverted();
       submissionRef.current = null;
