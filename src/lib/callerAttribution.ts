@@ -1,12 +1,14 @@
 export type CallerId =
   | "caller_1" | "caller_2" | "social_media" | "ads"
   | "combined_ads" | "whatsapp_ads" | "email"
-  | "sms_visitor" | "sms_exhibitor";
+  | "sms_visitor" | "sms_exhibitor"
+  | "chatgpt_ads";
 
 const VALID = new Set<string>([
   "caller_1", "caller_2", "social_media", "ads",
   "combined_ads", "whatsapp_ads", "email",
   "sms_visitor", "sms_exhibitor",
+  "chatgpt_ads",
 ]);
 const OLD_KEY = "ome_exhibitor_caller_v1";
 const KEY = "ome_tracking_source_v2";

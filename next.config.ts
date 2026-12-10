@@ -12,6 +12,8 @@ const links = [
   ["/we", "/exhibitor-registration", "whatsapp_ads", "whatsapp", "paid_social"],
   ["/gv", "/visitor-registration", "email", "email", "email"],
   ["/ge", "/exhibitor-registration", "email", "email", "email"],
+  // ChatGPT Ads - Visitor Registration
+["/cgv", "/visitor-registration", "chatgpt_ads", "chatgpt", "cpc"],
 
   // SMS Registration Links
   ["/smv", "/visitor-registration", "sms_visitor", "sms", "sms"],

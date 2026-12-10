@@ -134,14 +134,14 @@ export function Navbar() {
           <Link
             href="/"
             aria-label="Odisha Mining Expo home"
-            className="group relative block h-16 w-[245px] shrink-0 sm:h-[72px] sm:w-[275px]"
+            className="group relative block h-24 w-[245px] shrink-0 sm:h-[72px] sm:w-[275px]"
           >
             <Image
               src="/image/5th-Odisha-Logo_White.png"
               alt="Odisha Mining Expo 2027"
               fill
               priority
-              sizes="275px"
+              sizes="285px"
               className="object-contain object-left transition-opacity duration-300 group-hover:opacity-85"
             />
           </Link>
