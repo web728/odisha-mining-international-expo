@@ -23,7 +23,7 @@ export const navItems = [
 /* ---------------- Present Exhibitors ---------------- */
 
 export const presentExhibitorLogos = Array.from(
-  { length: 24 },
+  { length: 66 },
   (_, i) =>
     [
       `Exhibitor ${i + 1}`,
