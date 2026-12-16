@@ -44,14 +44,11 @@ function getWarpbayResponseMessage(
       );
     case "role_conflict":
       return (
-        "Your enquiry has been saved, but your account " +
-        "already has an Organizer role on WARPBAY. " +
-        "Please contact the event team for assistance."
+        "Your enquiry has been saved."
       );
     case "accepted_unconfirmed":
       return (
         "Your enquiry has been saved. " +
-        "WARPBAY did not return a registration ID. " +
         "Our team will verify your registration status."
       );
     case "missing_data":
