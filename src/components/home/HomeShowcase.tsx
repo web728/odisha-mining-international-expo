@@ -92,6 +92,13 @@ const mediaPartners = [
     url: "https://www.nbmcw.com/",
     imageClassName: "",
   },
+   {
+    name: "Equipment Logo",
+    file: "equip.jpeg",
+    url: "https://www.nbmcw.com/",
+    imageClassName: "",
+  },
+
 ] as const;
 
 /* ---------------- Reusable Logo Link ---------------- */
@@ -367,7 +374,7 @@ function Partners() {
               Media Partners
             </h3>
 
-            <ul className="mx-auto grid w-full max-w-[798px] grid-cols-1 items-center justify-items-center gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="mx-auto grid w-full max-w-[1100px] grid-cols-1 items-center justify-items-center gap-6 sm:grid-cols-2 lg:grid-cols-5">
               {mediaPartners.map(({ name, file, url }) => (
                 <li
                   key={name}
