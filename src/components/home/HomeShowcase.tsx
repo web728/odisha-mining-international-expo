@@ -28,6 +28,7 @@ const exhibitorLogoLinks: Record<string, string> = {
 /* ---------------- Organiser and Sponsor Links ---------------- */
 
 const organiserUrl = "https://www.futurextrade.com/";
+const platinumPartnerUrl = ""; // Vedanta ki website ka link yahan daalein
 const lanyardSponsorUrl = "https://mrcrushers.in/";
 
 /* ---------------- Media Partners Links ---------------- */
@@ -328,9 +329,9 @@ function Partners() {
           transition={{ duration: 0.6, ease }}
           className="border border-zinc-200"
         >
-          {/* Row 1: Organiser + Lanyard Sponsor */}
+          {/* Row 1: Organiser + Platinum Partner + Lanyard Sponsor */}
 
-          <div className="grid md:grid-cols-2">
+          <div className="grid md:grid-cols-3">
 
             {/* Organiser */}
 
@@ -342,6 +343,23 @@ function Partners() {
                 <Image
                   src="/image/logo.png"
                   alt="Futurex Trade Fair & Events Pvt. Ltd."
+                  fill
+                  sizes="220px"
+                  className="object-contain transition-opacity duration-300 hover:opacity-75"
+                />
+              </LogoLink>
+            </Partner>
+
+            {/* Platinum Partner */}
+
+            <Partner title="Platinum Partner">
+              <LogoLink
+                href={platinumPartnerUrl}
+                className="relative block h-[110px] w-[220px] max-w-full"
+              >
+                <Image
+                  src="/logo/vedanta.png"
+                  alt="Vedanta"
                   fill
                   sizes="220px"
                   className="object-contain transition-opacity duration-300 hover:opacity-75"
