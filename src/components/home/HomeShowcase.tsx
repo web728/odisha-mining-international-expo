@@ -30,6 +30,7 @@ const exhibitorLogoLinks: Record<string, string> = {
 const organiserUrl = "https://www.futurextrade.com/";
 const platinumPartnerUrl = ""; // Vedanta ki website ka link yahan daalein
 const lanyardSponsorUrl = "https://mrcrushers.in/";
+const coPartnerUrl = ""; // MCL ki website ka link yahan daalein
 
 /* ---------------- Media Partners Links ---------------- */
 
@@ -329,9 +330,9 @@ function Partners() {
           transition={{ duration: 0.6, ease }}
           className="border border-zinc-200"
         >
-          {/* Row 1: Organiser + Platinum Partner + Lanyard Sponsor */}
+          {/* Row 1: Organiser + Platinum Partner + Lanyard Sponsor + Co-Partner */}
 
-          <div className="grid md:grid-cols-3">
+          <div className="grid md:grid-cols-4">
 
             {/* Organiser */}
 
@@ -377,6 +378,23 @@ function Partners() {
                 <Image
                   src="/image/crusher.png"
                   alt="Mr Crusher"
+                  fill
+                  sizes="220px"
+                  className="object-contain transition-opacity duration-300 hover:opacity-75"
+                />
+              </LogoLink>
+            </Partner>
+
+            {/* Co-Partner */}
+
+            <Partner title="Co-Partner">
+              <LogoLink
+                href={coPartnerUrl}
+                className="relative block h-[110px] w-[220px] max-w-full"
+              >
+                <Image
+                  src="/logo/mcl.png"
+                  alt="MCL"
                   fill
                   sizes="220px"
                   className="object-contain transition-opacity duration-300 hover:opacity-75"
