@@ -31,6 +31,8 @@ const organiserUrl = "https://www.futurextrade.com/";
 const platinumPartnerUrl = ""; // Vedanta ki website ka link yahan daalein
 const lanyardSponsorUrl = "https://mrcrushers.in/";
 const coPartnerUrl = ""; // MCL ki website ka link yahan daalein
+const kccUrl = ""; // KCC ki website ka link yahan daalein
+const lubricantPartnerUrl = ""; // HP ki website ka link yahan daalein
 
 /* ---------------- Media Partners Links ---------------- */
 
@@ -330,9 +332,9 @@ function Partners() {
           transition={{ duration: 0.6, ease }}
           className="border border-zinc-200"
         >
-          {/* Row 1: Organiser + Platinum Partner + Lanyard Sponsor + Co-Partner */}
+          {/* Row 1: Organiser + Platinum Partner + Lanyard Sponsor */}
 
-          <div className="grid md:grid-cols-4">
+          <div className="grid md:grid-cols-3">
 
             {/* Organiser */}
 
@@ -384,17 +386,54 @@ function Partners() {
                 />
               </LogoLink>
             </Partner>
+          </div>
+
+          {/* Row 2: Co-Partner + Lubricant Partner */}
+
+          <div className="grid border-t border-zinc-200 md:grid-cols-2">
 
             {/* Co-Partner */}
 
             <Partner title="Co-Partner">
+              <div className="mt-6 grid w-full max-w-[464px] grid-cols-2 items-center gap-6">
+                <LogoLink
+                  href={coPartnerUrl}
+                  className="relative block h-[90px] w-full"
+                >
+                  <Image
+                    src="/logo/mcl.png"
+                    alt="MCL"
+                    fill
+                    sizes="220px"
+                    className="object-contain transition-opacity duration-300 hover:opacity-75"
+                  />
+                </LogoLink>
+
+                <LogoLink
+                  href={kccUrl}
+                  className="relative block h-[90px] w-full"
+                >
+                  <Image
+                    src="/logo/kcc.png"
+                    alt="KCC"
+                    fill
+                    sizes="220px"
+                    className="object-contain transition-opacity duration-300 hover:opacity-75"
+                  />
+                </LogoLink>
+              </div>
+            </Partner>
+
+            {/* Lubricant Partner */}
+
+            <Partner title="Lubricant Partner">
               <LogoLink
-                href={coPartnerUrl}
-                className="relative block h-[110px] w-[220px] max-w-full"
+                href={lubricantPartnerUrl}
+                className="relative mt-6 block h-[90px] w-[220px] max-w-full"
               >
                 <Image
-                  src="/logo/mcl.png"
-                  alt="MCL"
+                  src="/logo/hp.png"
+                  alt="HP"
                   fill
                   sizes="220px"
                   className="object-contain transition-opacity duration-300 hover:opacity-75"
@@ -462,8 +501,8 @@ function Partner({
   children: ReactNode;
 }) {
   return (
-    <article className="group relative flex min-h-40 flex-col justify-center border-b border-zinc-200 p-7 last:border-b-0 md:border-b-0 md:border-r md:last:border-r-0">
-      <h3 className="mb-5 text-[13px] font-extrabold uppercase tracking-[.18em] text-zinc-950">
+    <article className="group relative flex min-h-40 flex-col items-center justify-center border-b border-zinc-200 p-7 last:border-b-0 md:border-b-0 md:border-r md:last:border-r-0">
+      <h3 className="mb-5 text-center text-[13px] font-extrabold uppercase tracking-[.18em] text-zinc-950">
         {title}
       </h3>
 
