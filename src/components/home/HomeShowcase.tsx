@@ -394,7 +394,7 @@ function Partners() {
 
             {/* Co-Partner */}
 
-            <Partner title="Co-Partner">
+            <Partner title="Co-Partners">
               <div className="mt-6 grid w-full max-w-[464px] grid-cols-2 items-center gap-6">
                 <LogoLink
                   href={coPartnerUrl}
