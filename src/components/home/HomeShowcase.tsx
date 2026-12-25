@@ -361,7 +361,7 @@ function Partners() {
                 className="relative block h-[110px] w-[220px] max-w-full"
               >
                 <Image
-                  src="/logo/vedanta.png"
+                  src="/logo/vedanta-new.png"
                   alt="Vedanta"
                   fill
                   sizes="220px"
