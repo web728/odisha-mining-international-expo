@@ -28,11 +28,11 @@ const exhibitorLogoLinks: Record<string, string> = {
 /* ---------------- Organiser and Sponsor Links ---------------- */
 
 const organiserUrl = "https://www.futurextrade.com/";
-const platinumPartnerUrl = ""; // Vedanta ki website ka link yahan daalein
+const platinumPartnerUrl = "https://vedantaaluminium.com/";
 const lanyardSponsorUrl = "https://mrcrushers.in/";
-const coPartnerUrl = ""; // MCL ki website ka link yahan daalein
-const kccUrl = ""; // KCC ki website ka link yahan daalein
-const lubricantPartnerUrl = ""; // HP ki website ka link yahan daalein
+const coPartnerUrl = "https://www.mahanadicoal.in/Welcome.php";
+const kccUrl = "https://kalingacommercial.com/";
+const lubricantPartnerUrl = "https://www.hindustanpetroleum.com/";
 
 /* ---------------- Media Partners Links ---------------- */
 
@@ -93,7 +93,7 @@ const mediaPartners = [
   {
     name: "Cosmo World",
     file: "cosmo.png",
-    url: "",
+    url: "https://ecosmoworld.com/",
     imageClassName: "",
   },
    {
