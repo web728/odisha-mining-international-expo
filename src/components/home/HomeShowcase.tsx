@@ -93,13 +93,13 @@ const mediaPartners = [
   {
     name: "Cosmo World",
     file: "cosmo.png",
-    url: "https://www.nbmcw.com/",
+    url: "",
     imageClassName: "",
   },
    {
     name: "Equipment Logo",
     file: "equip.jpeg",
-    url: "https://www.nbmcw.com/",
+    url: "https://equipmentindia.com/",
     imageClassName: "",
   },
 
