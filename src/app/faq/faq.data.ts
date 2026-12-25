@@ -27,7 +27,7 @@ export const faqItems = [
     question:
       "Who organises the expo?",
     answer:
-      "Futurex Trade Fair & Events Pvt. Ltd. (E-52, 1st Floor, Kalkaji, Delhi 110019), in association with Laghu Udyog Bharti, the Odisha Chamber of Commerce and state partner IPICOL.",
+      "Futurex Trade Fair & Events Pvt. Ltd. (E-52, 1st Floor, Kalkaji, Delhi 110019).",
   },
   {
     question:
