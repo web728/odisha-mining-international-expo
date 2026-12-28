@@ -32,6 +32,7 @@ const platinumPartnerUrl = "https://vedantaaluminium.com/";
 const lanyardSponsorUrl = "https://mrcrushers.in/";
 const coPartnerUrl = "https://www.mahanadicoal.in/Welcome.php";
 const kccUrl = "https://kalingacommercial.com/";
+const aluminiumPartnerUrl = "https://nalcoindia.com/";
 const lubricantPartnerUrl = "https://www.hindustanpetroleum.com/";
 
 /* ---------------- Media Partners Links ---------------- */
@@ -388,9 +389,9 @@ function Partners() {
             </Partner>
           </div>
 
-          {/* Row 2: Co-Partner + Lubricant Partner */}
+          {/* Row 2: Co-Partner + Aluminium Partner + Lubricant Partner */}
 
-          <div className="grid border-t border-zinc-200 md:grid-cols-2">
+          <div className="grid border-t border-zinc-200 md:grid-cols-[2fr_1fr_1fr]">
 
             {/* Co-Partner */}
 
@@ -422,6 +423,23 @@ function Partners() {
                   />
                 </LogoLink>
               </div>
+            </Partner>
+
+            {/* Aluminium Partner */}
+
+            <Partner title="Aluminium Partner">
+              <LogoLink
+                href={aluminiumPartnerUrl}
+                className="relative mt-6 block h-[90px] w-[220px] max-w-full"
+              >
+                <Image
+                  src="/logo/nalco.png"
+                  alt="NALCO"
+                  fill
+                  sizes="220px"
+                  className="object-contain transition-opacity duration-300 hover:opacity-75"
+                />
+              </LogoLink>
             </Partner>
 
             {/* Lubricant Partner */}
