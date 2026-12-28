@@ -433,7 +433,7 @@ function Partners() {
                 className="relative mt-6 block h-[90px] w-[220px] max-w-full"
               >
                 <Image
-                  src="/logo/nalco.png"
+                  src="/logo/nalco-logo.png"
                   alt="NALCO"
                   fill
                   sizes="220px"
