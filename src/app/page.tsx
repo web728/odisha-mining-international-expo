@@ -1,5 +1,5 @@
-
 import type { Metadata } from "next";
+import Image from "next/image";
 
 import { AboutExpo } from "@/components/home/AboutExpo";
 import { FocusAreas } from "@/components/home/FocusAreas";
@@ -72,10 +72,39 @@ const homepageStructuredData = {
   },
 };
 
+/* ---------------- Supported By ---------------- */
+
+function SupportedBy() {
+  return (
+    <section
+      aria-labelledby="supported-by-heading"
+      className="border-b border-zinc-200 bg-white px-6 py-10 text-center"
+    >
+      <h2
+        id="supported-by-heading"
+        className="text-[13px] font-extrabold uppercase tracking-[.18em] text-zinc-950"
+      >
+        Supported By
+      </h2>
+
+      <div className="relative mx-auto h-[130px] w-[480px] max-w-full">
+        <Image
+          src="/logo/ipicol.png"
+          alt="IPICOL"
+          fill
+          sizes="480px"
+          className="object-contain"
+        />
+      </div>
+    </section>
+  );
+}
+
 export default function Home() {
   return (
     <>
       <HomeHero />
+      <SupportedBy />
       <HomeStats />
       <AboutExpo />
       <FocusAreas />
