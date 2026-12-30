@@ -163,11 +163,54 @@ export default function Page() {
         </Container>
       </section>
       <section
-        aria-labelledby="visitor-register-heading"
+        aria-labelledby="visitor-form-heading"
         className="section-space bg-white"
       >
-        <Container className="grid gap-12 lg:grid-cols-[.72fr_1.28fr] lg:items-start lg:gap-16">
-          <div className="lg:sticky lg:top-[110px]">
+        <Container>
+          <div className="mx-auto max-w-4xl">
+            <div className="relative">
+              <span
+                aria-hidden="true"
+                className="absolute -right-4 -top-4 hidden h-24 w-24 border-r border-t border-brand/60 lg:block"
+              />
+              <div className="relative border border-zinc-200 bg-[#f4f4f1] p-6 shadow-[0_20px_70px_rgba(0,0,0,.06)] sm:p-8 lg:p-10">
+                <span
+                  aria-hidden="true"
+                  className="absolute left-0 top-0 h-[3px] w-28 bg-brand"
+                />
+                <p className="text-[10px] font-extrabold uppercase tracking-[.18em] text-zinc-950">
+                  Trade Visitor
+                </p>
+                <h2
+                  id="visitor-form-heading"
+                  className="mt-2 text-2xl font-black tracking-[-.04em] text-zinc-950 sm:text-3xl"
+                >
+                  Registration{" "}
+                  <span className="text-brand">
+                    details.
+                  </span>
+                </h2>
+                <p className="mt-4 text-sm leading-7 text-zinc-600">
+                  Complete the form below to register for free entry to the 5th
+                  Odisha Mining & Infrastructure International Expo.
+                </p>
+                <div
+                  aria-labelledby="visitor-form-heading"
+                  className="mt-8"
+                >
+                  <VisitorForm />
+                </div>
+              </div>
+            </div>
+          </div>
+        </Container>
+      </section>
+      <section
+        aria-labelledby="visitor-register-heading"
+        className="section-space border-t border-zinc-200 bg-white"
+      >
+        <Container>
+          <div>
             <Eyebrow>
               Register Free
             </Eyebrow>
@@ -186,7 +229,7 @@ export default function Page() {
               infrastructure, heavy equipment and industrial businesses under
               one roof.
             </p>
-            <div className="mt-8 grid border-l border-t border-zinc-200">
+            <div className="mt-8 grid border-l border-t border-zinc-200 md:grid-cols-3">
               {benefits.map(
                 ({
                   icon: Icon,
@@ -256,40 +299,6 @@ export default function Page() {
                 </li>
               ))}
             </ul>
-          </div>
-          <div className="relative">
-            <span
-              aria-hidden="true"
-              className="absolute -right-4 -top-4 hidden h-24 w-24 border-r border-t border-brand/60 lg:block"
-            />
-            <div className="relative border border-zinc-200 bg-[#f4f4f1] p-6 shadow-[0_20px_70px_rgba(0,0,0,.06)] sm:p-8 lg:p-10">
-              <span
-                aria-hidden="true"
-                className="absolute left-0 top-0 h-[3px] w-28 bg-brand"
-              />
-              <p className="text-[10px] font-extrabold uppercase tracking-[.18em] text-zinc-950">
-                Trade Visitor
-              </p>
-              <h2
-                id="visitor-form-heading"
-                className="mt-2 text-2xl font-black tracking-[-.04em] text-zinc-950 sm:text-3xl"
-              >
-                Registration{" "}
-                <span className="text-brand">
-                  details.
-                </span>
-              </h2>
-              <p className="mt-4 text-sm leading-7 text-zinc-600">
-                Complete the form below to register for free entry to the 5th
-                Odisha Mining & Infrastructure International Expo.
-              </p>
-              <div
-                aria-labelledby="visitor-form-heading"
-                className="mt-8"
-              >
-                <VisitorForm />
-              </div>
-            </div>
           </div>
         </Container>
       </section>
