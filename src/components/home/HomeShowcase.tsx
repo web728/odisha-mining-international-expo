@@ -39,11 +39,12 @@ const lubricantPartnerUrl = "https://www.hindustanpetroleum.com/";
 
 const mediaPartners = [
    {
-    name: "Motor India",
-    file: "motor-india-dark.png",
-    url: "https://www.motorindiaonline.in/",
+    name: "Sambad Digital",
+    file: "sambad.png",
+    url: "https://sambaddigital.com/",
     imageClassName: "",
   },
+  
    {
     name: "Media Partner 8",
     file: "nbm.png",
