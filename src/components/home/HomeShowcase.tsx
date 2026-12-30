@@ -52,15 +52,16 @@ const mediaPartners = [
   },
  
   {
-    name: "India Mining",
-    file: "india-mining.png",
-    url: "https://www.indiaminingreview.com/",
-    imageClassName: "",
-  },
-  {
     name: "Media Partner 7",
     file: "ct-today.png",
     url: "https://www.constructiontechnology.in/",
+    imageClassName: "",
+  },
+  
+  {
+    name: "India Mining",
+    file: "india-mining.png",
+    url: "https://www.indiaminingreview.com/",
     imageClassName: "",
   },
    {
