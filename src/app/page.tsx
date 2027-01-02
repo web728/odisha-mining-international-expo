@@ -87,14 +87,31 @@ function SupportedBy() {
         Supported By
       </h2>
 
-      <div className="relative mx-auto h-[130px] w-[480px] max-w-full">
-        <Image
-          src="/logo/ipicol.png"
-          alt="IPICOL"
-          fill
-          sizes="480px"
-          className="object-contain"
-        />
+      <div className="flex flex-wrap items-center justify-center gap-10">
+        <div className="relative h-[130px] w-[480px] max-w-full">
+          <Image
+            src="/logo/ipicol.png"
+            alt="IPICOL"
+            fill
+            sizes="480px"
+            className="object-contain"
+          />
+        </div>
+
+        <a
+          href="https://startupodisha.gov.in/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="relative block h-[130px] w-[480px] max-w-full"
+        >
+          <Image
+            src="/logo/startup-odisha.png"
+            alt="Startup Odisha"
+            fill
+            sizes="480px"
+            className="object-contain transition-opacity duration-300 hover:opacity-75"
+          />
+        </a>
       </div>
     </section>
   );

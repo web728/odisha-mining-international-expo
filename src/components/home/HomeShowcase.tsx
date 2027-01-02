@@ -1,6 +1,6 @@
 "use client";
 
-import type { CSSProperties, ReactNode } from "react";
+import { Fragment, type CSSProperties, type ReactNode } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { Container } from "@/components/ui/Container";
@@ -30,6 +30,7 @@ const exhibitorLogoLinks: Record<string, string> = {
 // Kisi logo ka link lagana ho to uske url: "" mein website daalein
 const organiserUrl = "https://www.futurextrade.com/";
 
+// Har [ ] ek line hai
 const partnerRows = [
   [
     {
@@ -44,6 +45,8 @@ const partnerRows = [
         { name: "Mr Crusher", src: "/image/crusher.png", url: "https://mrcrushers.in/" },
       ],
     },
+  ],
+  [
     {
       title: "Co-Partners",
       logos: [
@@ -77,6 +80,8 @@ const partnerRows = [
         { name: "XCMG", src: "/logo/xcmg.png", url: "https://www.xcmgglobal.com/" },
       ],
     },
+  ],
+  [
     {
       title: "Mining Partners",
       logos: [
@@ -101,6 +106,8 @@ const partnerRows = [
         { name: "Sushruta Hospital & Trauma Care", src: "/logo/sushruta.webp", url: "https://sushrutahospital.org/" },
       ],
     },
+  ],
+  [
     {
       title: "Outdoor Partner",
       logos: [
@@ -382,12 +389,12 @@ function Partners() {
             />
           </div>
 
-          {/* Partner rows (PDF jaisa layout) */}
+          {/* Partner rows (PDF wale order mein) */}
 
           {partnerRows.map((row) => (
             <div
               key={row[0].title}
-              className="flex flex-wrap justify-center divide-zinc-200 border-t border-zinc-200 lg:flex-nowrap lg:divide-x"
+              className="flex flex-wrap justify-center divide-zinc-200 border-t border-zinc-200 md:flex-nowrap md:divide-x"
             >
               {row.map((group) => (
                 <PartnerGroup key={group.title} {...group} />
@@ -397,24 +404,32 @@ function Partners() {
 
           {/* Media Partners */}
 
-          <div className="group relative border-t border-zinc-200 p-7 text-center">
-            <h3 className="mb-8 text-[13px] font-extrabold uppercase tracking-[.18em] text-zinc-950">
+          <div className="group relative border-t border-zinc-200 px-7 py-12 text-center">
+            <h3 className="mb-10 text-[13px] font-extrabold uppercase tracking-[.18em] text-zinc-950">
               Media Partners
             </h3>
 
-            <ul className="flex flex-wrap items-center justify-center gap-6">
-              {mediaPartners.map(({ name, file, url }) => (
-                <li key={name} className="w-[130px] sm:w-[150px]">
-                  <LogoLink href={url} className="relative block h-[80px] w-full">
-                    <Image
-                      src={`/logo/${file}`}
-                      alt={name}
-                      fill
-                      sizes="150px"
-                      className="object-contain transition-opacity duration-300 hover:opacity-75"
-                    />
-                  </LogoLink>
-                </li>
+            {/* Tablet aur desktop par 3 rows: 4 + 5 + 4 */}
+
+            <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-8 lg:gap-x-10">
+              {mediaPartners.map(({ name, file, url }, index) => (
+                <Fragment key={name}>
+                  {(index === 4 || index === 9) && (
+                    <li aria-hidden="true" className="hidden h-0 w-full md:-my-4 md:block" />
+                  )}
+
+                  <li className="w-[110px] md:w-[100px] lg:w-[140px]">
+                    <LogoLink href={url} className="relative block h-[80px] w-full">
+                      <Image
+                        src={`/logo/${file}`}
+                        alt={name}
+                        fill
+                        sizes="160px"
+                        className="object-contain transition-opacity duration-300 hover:opacity-75"
+                      />
+                    </LogoLink>
+                  </li>
+                </Fragment>
               ))}
             </ul>
 
@@ -444,24 +459,24 @@ function PartnerGroup({
     <article
       // Zyada logo wale group ko zyada jagah milti hai
       style={{ "--count": logos.length } as CSSProperties}
-      className="group relative flex w-full min-w-0 flex-col items-center px-3 py-7 sm:w-1/2 lg:w-auto lg:flex-[var(--count)_1_0%]"
+      className="group relative flex w-full min-w-0 flex-col items-center px-6 py-10 md:w-auto md:flex-[var(--count)_1_0%]"
     >
-      <h3 className="mb-5 text-center text-[12px] font-extrabold uppercase tracking-[.14em] text-zinc-950">
+      <h3 className="mb-7 text-center text-[13px] font-extrabold uppercase tracking-[.14em] text-zinc-950">
         {title}
       </h3>
 
-      <div className="flex w-full flex-wrap items-center justify-center gap-4 lg:flex-nowrap">
+      <div className="flex w-full flex-wrap items-center justify-center gap-8 md:flex-nowrap">
         {logos.map(({ name, src, url }) => (
           <LogoLink
             key={name}
             href={url}
-            className="relative block h-[80px] w-[140px] min-w-0 lg:w-full lg:max-w-[180px]"
+            className="relative block h-[90px] w-[200px] max-w-full min-w-0 md:w-full md:max-w-[200px]"
           >
             <Image
               src={src}
               alt={name}
               fill
-              sizes="180px"
+              sizes="200px"
               className="object-contain transition-opacity duration-300 hover:opacity-75"
             />
           </LogoLink>
