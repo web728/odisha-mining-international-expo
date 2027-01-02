@@ -88,15 +88,20 @@ function SupportedBy() {
       </h2>
 
       <div className="mt-6 flex flex-wrap items-center justify-center gap-10">
-        <div className="relative h-[95px] w-[260px] max-w-full">
+        <a
+          href="https://www.ipicolodisha.com/home"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="relative block h-[95px] w-[260px] max-w-full"
+        >
           <Image
             src="/logo/ipicol.png"
             alt="IPICOL"
             fill
             sizes="320px"
-            className="object-contain"
+            className="object-contain transition-opacity duration-300 hover:opacity-75"
           />
-        </div>
+        </a>
 
         <a
           href="https://startupodisha.gov.in/"
