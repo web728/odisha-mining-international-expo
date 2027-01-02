@@ -121,7 +121,7 @@ const partnerRows = [
     {
       title: "Security Partner",
       logos: [
-        { name: "Loyal", src: "/logo/loyal.png", url: "" },
+        { name: "Loyal", src: "/logo/loyal.png", url: "https://loyalsecurityservices.org/" },
       ],
     },
     {
