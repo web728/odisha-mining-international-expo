@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { Container } from "@/components/ui/Container";
@@ -25,89 +25,119 @@ const exhibitorLogoLinks: Record<string, string> = {
   // "artboard-2.png": "https://example.com/",
 };
 
-/* ---------------- Organiser and Sponsor Links ---------------- */
+/* ---------------- Organiser and Partners ---------------- */
 
+// Kisi logo ka link lagana ho to uske url: "" mein website daalein
 const organiserUrl = "https://www.futurextrade.com/";
-const platinumPartnerUrl = "https://vedantaaluminium.com/";
-const lanyardSponsorUrl = "https://mrcrushers.in/";
-const coPartnerUrl = "https://www.mahanadicoal.in/Welcome.php";
-const kccUrl = "https://kalingacommercial.com/";
-const xcmgUrl = "https://www.xcmgglobal.com/";
-const bktUrl = "https://www.bkt-tires.com/";
-const aluminiumPartnerUrl = "https://nalcoindia.com/";
-const lubricantPartnerUrl = "https://www.hindustanpetroleum.com/";
+
+const partnerRows = [
+  [
+    {
+      title: "Platinum Partner",
+      logos: [
+        { name: "Vedanta", src: "/logo/vedanta-new.png", url: "https://vedantaaluminium.com/" },
+      ],
+    },
+    {
+      title: "Lanyard Partner",
+      logos: [
+        { name: "Mr Crusher", src: "/image/crusher.png", url: "https://mrcrushers.in/" },
+      ],
+    },
+    {
+      title: "Co-Partners",
+      logos: [
+        { name: "MCL", src: "/logo/mcl.png", url: "https://www.mahanadicoal.in/Welcome.php" },
+        { name: "Kalinga Commercial Corporation", src: "/logo/kcc.png", url: "https://kalingacommercial.com/" },
+      ],
+    },
+    {
+      title: "Aluminium Partner",
+      logos: [
+        { name: "NALCO", src: "/logo/nalco-logo.png", url: "https://nalcoindia.com/" },
+      ],
+    },
+  ],
+  [
+    {
+      title: "Lubricant Partner",
+      logos: [
+        { name: "HP", src: "/logo/hp.png", url: "https://www.hindustanpetroleum.com/" },
+      ],
+    },
+    {
+      title: "Tyre Partner",
+      logos: [
+        { name: "BKT", src: "/logo/bkt.png", url: "https://www.bkt-tires.com/" },
+      ],
+    },
+    {
+      title: "Equipment Partner",
+      logos: [
+        { name: "XCMG", src: "/logo/xcmg.png", url: "https://www.xcmgglobal.com/" },
+      ],
+    },
+    {
+      title: "Mining Partners",
+      logos: [
+        { name: "IREL (India) Limited", src: "/logo/irel.png", url: "https://www.irel.co.in/" },
+        { name: "MGM", src: "/logo/mgm.png", url: "https://www.mgmgroup.in/" },
+        { name: "SNM Group", src: "/logo/snm.png", url: "https://www.snmgroups.in/" },
+        { name: "Serajuddin", src: "/logo/seraj.png", url: "https://serajuddinmines.com/" },
+      ],
+    },
+  ],
+  [
+    {
+      title: "Partners",
+      logos: [
+        { name: "QGreen", src: "/logo/q-green.png", url: "https://www.qgreentech.com/" },
+        { name: "Qualicon Infra", src: "/logo/qualicon.png", url: "" },
+      ],
+    },
+    {
+      title: "Hospital Partner",
+      logos: [
+        { name: "Sushruta Hospital & Trauma Care", src: "/logo/sushruta.webp", url: "https://sushrutahospital.org/" },
+      ],
+    },
+    {
+      title: "Outdoor Partner",
+      logos: [
+        { name: "Torrent Advertisers", src: "/logo/torrent.png", url: "https://www.torrentadvertisers.com/" },
+      ],
+    },
+    {
+      title: "Security Partner",
+      logos: [
+        { name: "Loyal", src: "/logo/loyal.png", url: "" },
+      ],
+    },
+    {
+      title: "Event Partner",
+      logos: [
+        { name: "Ad-Ventures Advertising", src: "/logo/adventure.png", url: "" },
+      ],
+    },
+  ],
+];
 
 /* ---------------- Media Partners Links ---------------- */
 
 const mediaPartners = [
-   {
-    name: "Sambad Digital",
-    file: "sambad.png",
-    url: "https://sambaddigital.com/",
-    imageClassName: "",
-  },
-  
-   {
-    name: "Media Partner 8",
-    file: "nbm.png",
-    url: "https://www.nbmcw.com/",
-    imageClassName: "",
-  },
- 
-  {
-    name: "Media Partner 7",
-    file: "ct-today.png",
-    url: "https://www.constructiontechnology.in/",
-    imageClassName: "",
-  },
-  
-  {
-    name: "India Mining",
-    file: "india-mining.png",
-    url: "https://www.indiaminingreview.com/",
-    imageClassName: "",
-  },
-   {
-    name: "B2B",
-    file: "b2b.jpeg",
-    url: "https://b2bpurchase.com/",
-    imageClassName: "",
-  },
- 
-  {
-    name: "Equipment Times",
-    file: "equipment_times.png",
-    url: "https://www.equipmenttimes.in/",
-    imageClassName: "",
-  },
-  
-  {
-    name: "Construction Times",
-    file: "construction-times.png",
-    url: "https://www.constructiontimes.co.in/",
-    imageClassName: "scale-110",
-  },
-  
-  
- {
-    name: "Success Trade Special",
-    file: "success-trade.png",
-    url: "https://successtradespecial.blogspot.com",
-    imageClassName: "scale-110",
-  },
-  {
-    name: "Cosmo World",
-    file: "cosmo.png",
-    url: "https://ecosmoworld.com/",
-    imageClassName: "",
-  },
-   {
-    name: "Equipment Logo",
-    file: "equip.jpeg",
-    url: "https://equipmentindia.com/",
-    imageClassName: "",
-  },
-
+  { name: "NBM&CW", file: "nbm.png", url: "https://www.nbmcw.com/" },
+  { name: "CT Today", file: "ct-today.png", url: "https://www.constructiontechnology.in/" },
+  { name: "Cosmo World", file: "cosmo.png", url: "https://ecosmoworld.com/" },
+  { name: "Construction Times", file: "construction-times.png", url: "https://www.constructiontimes.co.in/" },
+  { name: "Equipment Times", file: "equipment_times.png", url: "https://www.equipmenttimes.in/" },
+  { name: "Motor India", file: "motor-india-dark.png", url: "https://www.motorindiaonline.in/" },
+  { name: "B2B Purchase", file: "b2b.jpeg", url: "https://b2bpurchase.com/" },
+  { name: "ITMPL", file: "itmpl.png", url: "https://itmgroupmedia.com/" },
+  { name: "India Mining Review", file: "india-mining.png", url: "https://www.indiaminingreview.com/" },
+  { name: "Building & Construction Update", file: "bcu.png", url: "https://buildconmedia.in/" },
+  { name: "Equipment India", file: "equip.jpeg", url: "https://equipmentindia.com/" },
+  { name: "Sambad Digital", file: "sambad.png", url: "https://sambaddigital.com/" },
+  { name: "Success Trade Special", file: "success-trade.png", url: "https://successtradespecial.blogspot.com" },
 ] as const;
 
 /* ---------------- Reusable Logo Link ---------------- */
@@ -337,164 +367,33 @@ function Partners() {
           transition={{ duration: 0.6, ease }}
           className="border border-zinc-200"
         >
-          {/* Row 1: Organiser + Platinum Partner + Lanyard Sponsor */}
+          {/* Organiser */}
 
-          <div className="grid md:grid-cols-3">
-
-            {/* Organiser */}
-
-            <Partner title="Organiser">
-              <LogoLink
-                href={organiserUrl}
-                className="relative block h-[110px] w-[220px] max-w-full"
-              >
-                <Image
-                  src="/image/logo.png"
-                  alt="Futurex Trade Fair & Events Pvt. Ltd."
-                  fill
-                  sizes="220px"
-                  className="object-contain transition-opacity duration-300 hover:opacity-75"
-                />
-              </LogoLink>
-            </Partner>
-
-            {/* Platinum Partner */}
-
-            <Partner title="Platinum Partner">
-              <LogoLink
-                href={platinumPartnerUrl}
-                className="relative block h-[110px] w-[220px] max-w-full"
-              >
-                <Image
-                  src="/logo/vedanta-new.png"
-                  alt="Vedanta"
-                  fill
-                  sizes="220px"
-                  className="object-contain transition-opacity duration-300 hover:opacity-75"
-                />
-              </LogoLink>
-            </Partner>
-
-            {/* Lanyard Sponsor */}
-
-            <Partner title="LanYard Partner">
-              <LogoLink
-                href={lanyardSponsorUrl}
-                className="relative mt-6 block h-[90px] w-[220px] max-w-full"
-              >
-                <Image
-                  src="/image/crusher.png"
-                  alt="Mr Crusher"
-                  fill
-                  sizes="220px"
-                  className="object-contain transition-opacity duration-300 hover:opacity-75"
-                />
-              </LogoLink>
-            </Partner>
+          <div className="flex justify-center">
+            <PartnerGroup
+              title="Organiser"
+              logos={[
+                {
+                  name: "Futurex Trade Fair & Events Pvt. Ltd.",
+                  src: "/image/logo.png",
+                  url: organiserUrl,
+                },
+              ]}
+            />
           </div>
 
-          {/* Row 2: Co-Partners */}
+          {/* Partner rows (PDF jaisa layout) */}
 
-          <div className="grid border-t border-zinc-200">
-
-            {/* Co-Partner */}
-
-            <Partner title="Co-Partners">
-              <div className="mt-6 grid w-full max-w-[944px] grid-cols-2 items-center gap-6 sm:grid-cols-4">
-                <LogoLink
-                  href={coPartnerUrl}
-                  className="relative block h-[90px] w-full"
-                >
-                  <Image
-                    src="/logo/mcl.png"
-                    alt="MCL"
-                    fill
-                    sizes="220px"
-                    className="object-contain transition-opacity duration-300 hover:opacity-75"
-                  />
-                </LogoLink>
-
-                <LogoLink
-                  href={kccUrl}
-                  className="relative block h-[90px] w-full"
-                >
-                  <Image
-                    src="/logo/kcc.png"
-                    alt="KCC"
-                    fill
-                    sizes="220px"
-                    className="object-contain transition-opacity duration-300 hover:opacity-75"
-                  />
-                </LogoLink>
-
-                <LogoLink
-                  href={xcmgUrl}
-                  className="relative block h-[90px] w-full"
-                >
-                  <Image
-                    src="/logo/xcmg.png"
-                    alt="XCMG"
-                    fill
-                    sizes="220px"
-                    className="object-contain transition-opacity duration-300 hover:opacity-75"
-                  />
-                </LogoLink>
-
-                <LogoLink
-                  href={bktUrl}
-                  className="relative block h-[90px] w-full"
-                >
-                  <Image
-                    src="/logo/bkt.png"
-                    alt="BKT"
-                    fill
-                    sizes="220px"
-                    className="object-contain transition-opacity duration-300 hover:opacity-75"
-                  />
-                </LogoLink>
-              </div>
-            </Partner>
-
-          </div>
-
-          {/* Row 3: Aluminium Partner + Lubricant Partner */}
-
-          <div className="grid border-t border-zinc-200 md:grid-cols-2">
-
-            {/* Aluminium Partner */}
-
-            <Partner title="Aluminium Partner">
-              <LogoLink
-                href={aluminiumPartnerUrl}
-                className="relative mt-6 block h-[90px] w-[220px] max-w-full"
-              >
-                <Image
-                  src="/logo/nalco-logo.png"
-                  alt="NALCO"
-                  fill
-                  sizes="220px"
-                  className="object-contain transition-opacity duration-300 hover:opacity-75"
-                />
-              </LogoLink>
-            </Partner>
-
-            {/* Lubricant Partner */}
-
-            <Partner title="Lubricant Partner">
-              <LogoLink
-                href={lubricantPartnerUrl}
-                className="relative mt-6 block h-[90px] w-[220px] max-w-full"
-              >
-                <Image
-                  src="/logo/hp.png"
-                  alt="HP"
-                  fill
-                  sizes="220px"
-                  className="object-contain transition-opacity duration-300 hover:opacity-75"
-                />
-              </LogoLink>
-            </Partner>
-          </div>
+          {partnerRows.map((row) => (
+            <div
+              key={row[0].title}
+              className="flex flex-wrap justify-center divide-zinc-200 border-t border-zinc-200 lg:flex-nowrap lg:divide-x"
+            >
+              {row.map((group) => (
+                <PartnerGroup key={group.title} {...group} />
+              ))}
+            </div>
+          ))}
 
           {/* Media Partners */}
 
@@ -503,30 +402,17 @@ function Partners() {
               Media Partners
             </h3>
 
-            <ul className="mx-auto grid w-full max-w-[1100px] grid-cols-1 items-center justify-items-center gap-6 sm:grid-cols-2 lg:grid-cols-5">
+            <ul className="flex flex-wrap items-center justify-center gap-6">
               {mediaPartners.map(({ name, file, url }) => (
-                <li
-                  key={name}
-                  className="flex w-full min-w-0 items-center justify-center"
-                >
-                  <LogoLink
-                    href={url}
-                    className="relative flex h-[110px] w-full max-w-[250px] items-center justify-center"
-                  >
-                    <div className="relative h-[90px] w-full max-w-[220px]">
-                      <Image
-                        src={`/logo/${file}`}
-                        alt={name}
-                        fill
-                        sizes="220px"
-                        className={`object-contain object-center transition-opacity duration-300 hover:opacity-75 ${
-                          file === "ct-today.png" ||
-                          file === "nbm.png"
-                            ? "scale-[0.85]"
-                            : ""
-                        }`}
-                      />
-                    </div>
+                <li key={name} className="w-[130px] sm:w-[150px]">
+                  <LogoLink href={url} className="relative block h-[80px] w-full">
+                    <Image
+                      src={`/logo/${file}`}
+                      alt={name}
+                      fill
+                      sizes="150px"
+                      className="object-contain transition-opacity duration-300 hover:opacity-75"
+                    />
                   </LogoLink>
                 </li>
               ))}
@@ -545,22 +431,42 @@ function Partners() {
   );
 }
 
-/* ---------------- Partner Card ---------------- */
+/* ---------------- Partner Group ---------------- */
 
-function Partner({
+function PartnerGroup({
   title,
-  children,
+  logos,
 }: {
   title: string;
-  children: ReactNode;
+  logos: { name: string; src: string; url: string }[];
 }) {
   return (
-    <article className="group relative flex min-h-40 flex-col items-center justify-start border-b border-zinc-200 p-7 last:border-b-0 md:border-b-0 md:border-r md:last:border-r-0">
-      <h3 className="mb-5 text-center text-[13px] font-extrabold uppercase tracking-[.18em] text-zinc-950">
+    <article
+      // Zyada logo wale group ko zyada jagah milti hai
+      style={{ "--count": logos.length } as CSSProperties}
+      className="group relative flex w-full min-w-0 flex-col items-center px-3 py-7 sm:w-1/2 lg:w-auto lg:flex-[var(--count)_1_0%]"
+    >
+      <h3 className="mb-5 text-center text-[12px] font-extrabold uppercase tracking-[.14em] text-zinc-950">
         {title}
       </h3>
 
-      {children}
+      <div className="flex w-full flex-wrap items-center justify-center gap-4 lg:flex-nowrap">
+        {logos.map(({ name, src, url }) => (
+          <LogoLink
+            key={name}
+            href={url}
+            className="relative block h-[80px] w-[140px] min-w-0 lg:w-full lg:max-w-[180px]"
+          >
+            <Image
+              src={src}
+              alt={name}
+              fill
+              sizes="180px"
+              className="object-contain transition-opacity duration-300 hover:opacity-75"
+            />
+          </LogoLink>
+        ))}
+      </div>
 
       <span
         aria-hidden="true"
