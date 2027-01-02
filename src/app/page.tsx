@@ -87,13 +87,13 @@ function SupportedBy() {
         Supported By
       </h2>
 
-      <div className="flex flex-wrap items-center justify-center gap-10">
-        <div className="relative h-[130px] w-[480px] max-w-full">
+      <div className="mt-6 flex flex-wrap items-center justify-center gap-10">
+        <div className="relative h-[95px] w-[260px] max-w-full">
           <Image
             src="/logo/ipicol.png"
             alt="IPICOL"
             fill
-            sizes="480px"
+            sizes="320px"
             className="object-contain"
           />
         </div>
@@ -102,13 +102,13 @@ function SupportedBy() {
           href="https://startupodisha.gov.in/"
           target="_blank"
           rel="noopener noreferrer"
-          className="relative block h-[130px] w-[480px] max-w-full"
+          className="relative block h-[95px] w-[260px] max-w-full"
         >
           <Image
-            src="/logo/startup-odisha.png"
+            src="/logo/Startup-Odisha-Logo.png"
             alt="Startup Odisha"
             fill
-            sizes="480px"
+            sizes="320px"
             className="object-contain transition-opacity duration-300 hover:opacity-75"
           />
         </a>

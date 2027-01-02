@@ -1,6 +1,12 @@
 "use client";
 
-import { Fragment, type CSSProperties, type ReactNode } from "react";
+import {
+  Fragment,
+  useEffect,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { Container } from "@/components/ui/Container";
@@ -45,23 +51,21 @@ const partnerRows = [
         { name: "Mr Crusher", src: "/image/crusher.png", url: "https://mrcrushers.in/" },
       ],
     },
-  ],
-  [
     {
       title: "Co-Partners",
       logos: [
         { name: "MCL", src: "/logo/mcl.png", url: "https://www.mahanadicoal.in/Welcome.php" },
-        { name: "Kalinga Commercial Corporation", src: "/logo/kcc.png", url: "https://kalingacommercial.com/" },
+        { name: "Kalinga Commercial Corporation", src: "/logo/kalinga.png", url: "https://kalingacommercial.com/" },
       ],
     },
+  ],
+  [
     {
       title: "Aluminium Partner",
       logos: [
         { name: "NALCO", src: "/logo/nalco-logo.png", url: "https://nalcoindia.com/" },
       ],
     },
-  ],
-  [
     {
       title: "Lubricant Partner",
       logos: [
@@ -111,7 +115,7 @@ const partnerRows = [
     {
       title: "Outdoor Partner",
       logos: [
-        { name: "Torrent Advertisers", src: "/logo/torrent.png", url: "https://www.torrentadvertisers.com/" },
+        { name: "Torrent Advertisers", src: "/logo/torrent.webp", url: "https://www.torrentadvertisers.com/" },
       ],
     },
     {
@@ -446,6 +450,134 @@ function Partners() {
   );
 }
 
+/* ---------------- Equal Size Logo ---------------- */
+
+// Sabhi partner logos ka size yahan se control hota hai
+const LOGO_AREA = 8500; // har logo lagbhag itni jagah lega (px²)
+const LOGO_MAX_W = 190;
+const LOGO_MAX_H = 90;
+
+type Fit = {
+  width: number;
+  ratio: number;
+  imgWidth: number;
+  left: number;
+  top: number;
+};
+
+// Image ke andar ki khaali white / transparent jagah hata kar asli logo naapta hai
+function measureLogo(img: HTMLImageElement): Fit | null {
+  const k = Math.min(1, 400 / Math.max(img.naturalWidth, img.naturalHeight));
+  const w = Math.round(img.naturalWidth * k);
+  const h = Math.round(img.naturalHeight * k);
+
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+
+  const ctx = canvas.getContext("2d");
+  if (!ctx || !w || !h) return null;
+
+  ctx.drawImage(img, 0, 0, w, h);
+  const { data } = ctx.getImageData(0, 0, w, h);
+
+  let x1 = w;
+  let y1 = h;
+  let x2 = -1;
+  let y2 = -1;
+
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const i = (y * w + x) * 4;
+      const empty =
+        data[i + 3] < 20 ||
+        (data[i] > 240 && data[i + 1] > 240 && data[i + 2] > 240);
+
+      if (empty) continue;
+
+      x1 = Math.min(x1, x);
+      y1 = Math.min(y1, y);
+      x2 = Math.max(x2, x);
+      y2 = Math.max(y2, y);
+    }
+  }
+
+  if (x2 < 0) return null;
+
+  const cw = x2 - x1 + 1;
+  const ch = y2 - y1 + 1;
+  const ratio = cw / ch;
+
+  const width = Math.min(
+    Math.sqrt(LOGO_AREA * ratio),
+    LOGO_MAX_W,
+    LOGO_MAX_H * ratio,
+  );
+
+  return {
+    width,
+    ratio,
+    imgWidth: (w / cw) * 100,
+    left: (-x1 / cw) * 100,
+    top: (-y1 / ch) * 100,
+  };
+}
+
+function FitLogo({
+  src,
+  alt,
+  scale = 1,
+}: {
+  src: string;
+  alt: string;
+  scale?: number;
+}) {
+  const [fit, setFit] = useState<Fit | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    const img = new window.Image();
+
+    img.onload = () => {
+      if (active) setFit(measureLogo(img));
+    };
+    img.src = src;
+
+    return () => {
+      active = false;
+    };
+  }, [src]);
+
+  return (
+    <span
+      className="relative block max-w-full overflow-hidden transition-opacity duration-300 hover:opacity-75"
+      style={
+        fit
+          ? { width: fit.width * scale, aspectRatio: fit.ratio }
+          : { width: "100%", height: "100%" }
+      }
+    >
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={src}
+        alt={alt}
+        className={
+          fit ? "absolute h-auto max-w-none" : "h-full w-full object-contain"
+        }
+        style={
+          fit
+            ? {
+                width: `${fit.imgWidth}%`,
+                left: `${fit.left}%`,
+                top: `${fit.top}%`,
+              }
+            : undefined
+        }
+      />
+    </span>
+  );
+}
+
 /* ---------------- Partner Group ---------------- */
 
 function PartnerGroup({
@@ -453,32 +585,26 @@ function PartnerGroup({
   logos,
 }: {
   title: string;
-  logos: { name: string; src: string; url: string }[];
+  logos: { name: string; src: string; url: string; scale?: number }[];
 }) {
   return (
     <article
       // Zyada logo wale group ko zyada jagah milti hai
       style={{ "--count": logos.length } as CSSProperties}
-      className="group relative flex w-full min-w-0 flex-col items-center px-6 py-10 md:w-auto md:flex-[var(--count)_1_0%]"
+      className="group relative flex w-full min-w-0 flex-col items-center px-6 py-10 md:w-auto md:px-3 lg:px-6 md:flex-[var(--count)_1_0%]"
     >
       <h3 className="mb-7 text-center text-[13px] font-extrabold uppercase tracking-[.14em] text-zinc-950">
         {title}
       </h3>
 
       <div className="flex w-full flex-wrap items-center justify-center gap-8 md:flex-nowrap">
-        {logos.map(({ name, src, url }) => (
+        {logos.map(({ name, src, url, scale }) => (
           <LogoLink
             key={name}
             href={url}
-            className="relative block h-[90px] w-[200px] max-w-full min-w-0 md:w-full md:max-w-[200px]"
+            className="flex h-[90px] w-[200px] min-w-0 max-w-full items-center justify-center md:w-full"
           >
-            <Image
-              src={src}
-              alt={name}
-              fill
-              sizes="200px"
-              className="object-contain transition-opacity duration-300 hover:opacity-75"
-            />
+            <FitLogo src={src} alt={name} scale={scale} />
           </LogoLink>
         ))}
       </div>
