@@ -32,6 +32,8 @@ const platinumPartnerUrl = "https://vedantaaluminium.com/";
 const lanyardSponsorUrl = "https://mrcrushers.in/";
 const coPartnerUrl = "https://www.mahanadicoal.in/Welcome.php";
 const kccUrl = "https://kalingacommercial.com/";
+const xcmgUrl = "https://www.xcmgglobal.com/";
+const bktUrl = "https://www.bkt-tires.com/";
 const aluminiumPartnerUrl = "https://nalcoindia.com/";
 const lubricantPartnerUrl = "https://www.hindustanpetroleum.com/";
 
@@ -391,14 +393,14 @@ function Partners() {
             </Partner>
           </div>
 
-          {/* Row 2: Co-Partner + Aluminium Partner + Lubricant Partner */}
+          {/* Row 2: Co-Partners */}
 
-          <div className="grid border-t border-zinc-200 md:grid-cols-[2fr_1fr_1fr]">
+          <div className="grid border-t border-zinc-200">
 
             {/* Co-Partner */}
 
             <Partner title="Co-Partners">
-              <div className="mt-6 grid w-full max-w-[464px] grid-cols-2 items-center gap-6">
+              <div className="mt-6 grid w-full max-w-[944px] grid-cols-2 items-center gap-6 sm:grid-cols-4">
                 <LogoLink
                   href={coPartnerUrl}
                   className="relative block h-[90px] w-full"
@@ -424,8 +426,40 @@ function Partners() {
                     className="object-contain transition-opacity duration-300 hover:opacity-75"
                   />
                 </LogoLink>
+
+                <LogoLink
+                  href={xcmgUrl}
+                  className="relative block h-[90px] w-full"
+                >
+                  <Image
+                    src="/logo/xcmg.png"
+                    alt="XCMG"
+                    fill
+                    sizes="220px"
+                    className="object-contain transition-opacity duration-300 hover:opacity-75"
+                  />
+                </LogoLink>
+
+                <LogoLink
+                  href={bktUrl}
+                  className="relative block h-[90px] w-full"
+                >
+                  <Image
+                    src="/logo/bkt.png"
+                    alt="BKT"
+                    fill
+                    sizes="220px"
+                    className="object-contain transition-opacity duration-300 hover:opacity-75"
+                  />
+                </LogoLink>
               </div>
             </Partner>
+
+          </div>
+
+          {/* Row 3: Aluminium Partner + Lubricant Partner */}
+
+          <div className="grid border-t border-zinc-200 md:grid-cols-2">
 
             {/* Aluminium Partner */}
 
@@ -521,7 +555,7 @@ function Partner({
   children: ReactNode;
 }) {
   return (
-    <article className="group relative flex min-h-40 flex-col items-center justify-center border-b border-zinc-200 p-7 last:border-b-0 md:border-b-0 md:border-r md:last:border-r-0">
+    <article className="group relative flex min-h-40 flex-col items-center justify-start border-b border-zinc-200 p-7 last:border-b-0 md:border-b-0 md:border-r md:last:border-r-0">
       <h3 className="mb-5 text-center text-[13px] font-extrabold uppercase tracking-[.18em] text-zinc-950">
         {title}
       </h3>
